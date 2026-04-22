@@ -1,0 +1,297 @@
+/*
+Theme Name: JRC Block Theme
+Theme URI: https://jrc.gov.jm
+Author: JRC Team
+Author URI: https://jrc.gov.jm
+Description: Modern Full Site Editing (FSE) block theme for the Jamaica Racing Commission with complete visual editing capabilities.
+Requires at least: 6.0
+Tested up to: 6.4
+Requires PHP: 7.4
+Version: 2.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: jrc-block-theme
+Tags: full-site-editing, block-patterns, custom-colors, custom-menu, featured-images, threaded-comments, translation-ready
+
+JRC Block Theme is a modern Full Site Editing WordPress theme that provides complete visual editing through the WordPress block editor.
+*/
+
+/* Imports */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap');
+
+/* 
+ * Global Styles
+ * Most styles are controlled via theme.json
+ * Additional utility styles below
+ */
+
+/* Utility Classes */
+.highlight {
+  color: var(--wp--preset--color--secondary);
+}
+
+.badge {
+  display: inline-block;
+  background-color: var(--wp--preset--color--secondary);
+  color: var(--wp--preset--color--light);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Circle Mask for Images */
+.circle-mask {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 43, 91, 0.3);
+}
+
+.circle-mask img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Card Styles */
+.wp-block-group.is-style-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--wp--preset--color--gray-200);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wp-block-group.is-style-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Service Card Specific */
+.wp-block-group.is-style-service-card {
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 43, 91, 0.08);
+  transition: all 0.3s ease;
+  border: 1px solid var(--wp--preset--color--gray-200);
+}
+
+.wp-block-group.is-style-service-card:hover {
+  box-shadow: 0 10px 40px rgba(0, 43, 91, 0.15);
+  transform: translateY(-5px);
+}
+
+/* Hero Section Styles */
+.wp-block-group.is-style-hero {
+  background: linear-gradient(135deg, var(--wp--preset--color--navy) 0%, var(--wp--preset--color--primary) 100%);
+  color: var(--wp--preset--color--light);
+  padding: 4rem 2rem;
+  border-radius: 0;
+}
+
+/* Hero image wrapper with decorative ring (matches screenshot) */
+.hero-image-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem !important;
+}
+
+.hero-image-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid #7DCFEC;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hero-image-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  border: 1.5px solid #7DCFEC;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.hero-circle-image {
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto !important;
+  box-shadow: 0 20px 60px rgba(0, 43, 91, 0.2);
+}
+
+.hero-circle-image img {
+  border-radius: 50% !important;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  aspect-ratio: 1 / 1;
+}
+
+/* Top Bar Styles */
+.wp-block-group.is-style-top-bar {
+  background-color: var(--wp--preset--color--navy);
+  color: var(--wp--preset--color--light);
+  padding: 0.5rem 0;
+  font-size: var(--wp--preset--font-size--small);
+}
+
+/* Footer Styles */
+.wp-block-group.is-style-footer {
+  background-color: var(--wp--preset--color--navy);
+  color: var(--wp--preset--color--light);
+  padding: 3rem 0 1rem;
+}
+
+.wp-block-group.is-style-footer a {
+  color: var(--wp--preset--color--light);
+  transition: color 0.3s ease;
+}
+
+.wp-block-group.is-style-footer a:hover {
+  color: var(--wp--preset--color--gold);
+}
+
+/* Navigation Enhancements */
+.wp-block-navigation .wp-block-navigation-item a {
+  padding: 0.5rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.wp-block-navigation .wp-block-navigation-item a:hover {
+  color: var(--wp--preset--color--gold);
+}
+
+/* Social Icons */
+.wp-block-social-links.is-style-jrc-social {
+  gap: 0.5rem;
+}
+
+.wp-block-social-links.is-style-jrc-social .wp-block-social-link {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+.wp-block-social-links.is-style-jrc-social .wp-block-social-link:hover {
+  background-color: var(--wp--preset--color--gold);
+}
+
+/* Slider/Carousel Indicator Styles */
+.slider-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.slider-indicators button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--wp--preset--color--navy);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.slider-indicators button.active {
+  background: var(--wp--preset--color--navy);
+}
+
+/* Team Member Card */
+.wp-block-group.is-style-team-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.wp-block-group.is-style-team-card:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  transform: translateY(-5px);
+}
+
+.wp-block-group.is-style-team-card .wp-block-image {
+  margin-bottom: 1rem;
+}
+
+.wp-block-group.is-style-team-card .wp-block-image img {
+  border-radius: 50%;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  margin: 0 auto;
+}
+
+/* News/Blog Card */
+.wp-block-group.is-style-news-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--wp--preset--color--gray-200);
+  transition: transform 0.3s ease;
+}
+
+.wp-block-group.is-style-news-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Contact Item */
+.contact-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.contact-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+/* Responsive Utilities */
+@media (max-width: 768px) {
+  .wp-block-columns.is-style-hero-columns {
+    flex-direction: column-reverse;
+  }
+  
+  .wp-block-group.is-style-hero {
+    padding: 2rem 1rem;
+  }
+}
+
+/* Accessibility */
+.screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Print Styles */
+@media print {
+  .wp-block-navigation,
+  .wp-block-social-links {
+    display: none;
+  }
+}
